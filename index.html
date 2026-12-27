@@ -16,6 +16,7 @@ video{background:#2b0f0a;object-fit:cover;display:block}
 .live #them{opacity:1}
 #me{position:fixed;inset:0;width:100%;height:100%}
 #me.front{transform:scaleX(-1)}
+body:not(.full):not(.live) #me{height:64%} /* keep the face above the panel */
 .live #me{inset:auto 16px calc(16px + env(safe-area-inset-bottom)) auto;width:min(28vw,200px);height:auto;aspect-ratio:3/4;border-radius:18px;box-shadow:0 0 0 3px #fff}
 #panel{position:fixed;inset:auto 0 0;padding:28px 24px calc(28px + env(safe-area-inset-bottom));background:#e8492e}
 #panel>div{max-width:520px;margin:auto}
@@ -86,7 +87,7 @@ async function openCamera() {
   $('me').className = (got || facing) === 'environment' ? '' : 'front';   // only the selfie view is mirrored
   $('me').srcObject = s; $('me').hidden = false;
   const cams = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput');
-  $('flip').hidden = over || cams.length < 2;
+  $('flip').hidden = over || (!phone && cams.length < 2);
 }
 // Put the current camera into a call that is already running.
 async function swapTrack() {
