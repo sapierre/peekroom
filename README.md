@@ -1,0 +1,9 @@
+# Peekroom
+
+A one-time video room for two people. Camera only, no sound, no accounts.
+
+Open the page, turn on your camera and send the link. The link works for one person and dies when either of you leaves.
+
+- `public/index.html` is the whole site. There is no build step.
+- [PeerJS](https://peerjs.com) 1.5.5 is included in the page. Its free public server introduces the two browsers. The video then goes directly between them, or through a relay when a direct connection fails.
+- It needs an https address, because browsers block the camera without one.
